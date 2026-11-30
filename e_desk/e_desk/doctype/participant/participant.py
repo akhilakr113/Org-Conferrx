@@ -108,6 +108,13 @@ class Participant(Document):
 
 		self.create_address_and_contact()
 		print("address and contact created and linked.............")
+		# remove auto-added Wiki role
+		frappe.db.delete("Has Role", {
+			"parent": user_doc.name,
+			"parenttype": "User",
+			"role": "Wiki User",
+		})
+		frappe.clear_cache(user=user_doc.name)
 
 	def on_update(self):
 		if not self.user or not self.has_value_changed("event"):
